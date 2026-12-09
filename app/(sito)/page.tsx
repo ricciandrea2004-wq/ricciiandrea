@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import AccessForm from "@/components/AccessForm";
-import { CareerHeroItem, CareerHeroMotion, CareerHoverLift, CareerReveal } from "@/components/CareerReveal";
+import { CareerHeroItem, CareerHeroMotion, CareerReveal } from "@/components/CareerReveal";
 import GuideCard from "@/components/GuideCard";
 import { CtaBand, SectionHead } from "@/components/Marketing";
 import { guidesByCategory } from "@/lib/guides";
@@ -72,21 +72,19 @@ export default function HomePage() {
         <div className="container">
           <CareerReveal>
             <SectionHead
-              title="Tre pilastri, un solo posto."
+              title="Tre pilastri, un solo posto"
               lead="Competia riunisce orientamento di carriera, finanza personale ed economia di base — perché partire senza una mappa costa tempo e soldi."
             />
           </CareerReveal>
           <div className="hub-grid">
             {hubs.map((h, i) => (
-              <CareerHoverLift key={h.cat}>
-                <CareerReveal delay={0.06 * i}>
-                  <Link href={`/guide?hub=${h.cat}`} className={`hub-card hub-card--${h.cat}`}>
-                    <span className="hub-card__label">{h.title}</span>
-                    <h3>{h.title}</h3>
-                    <p>{h.text}</p>
-                  </Link>
-                </CareerReveal>
-              </CareerHoverLift>
+              <CareerReveal key={h.cat} delay={0.05 * i}>
+                <Link href={`/guide?hub=${h.cat}`} className={`hub-card hub-card--${h.cat}`}>
+                  <span className="hub-card__label">{h.title}</span>
+                  <h3>{h.title}</h3>
+                  <p>{h.text}</p>
+                </Link>
+              </CareerReveal>
             ))}
           </div>
         </div>
@@ -96,7 +94,7 @@ export default function HomePage() {
         <div className="container">
           <CareerReveal>
             <SectionHead
-              title="Parti da qui."
+              title="Parti da qui"
               lead="Tre guide carriera da leggere in pochi minuti e applicare subito."
             />
           </CareerReveal>
@@ -123,10 +121,10 @@ export default function HomePage() {
               </div>
             </div>
           </CareerReveal>
-          <CareerReveal delay={0.1}>
+          <CareerReveal delay={0.08}>
             <div>
-              <p className="eyebrow">Personal brand</p>
-              <h2 style={{ marginTop: 12 }}>Costruisco Competia per chi si sente bloccato al via.</h2>
+              <p className="eyebrow">Andrea Ricci</p>
+              <h2 style={{ marginTop: 12 }}>Costruisco Competia per chi si sente bloccato al via</h2>
               <p className="lead" style={{ marginTop: 16 }}>
                 Troppe risorse parlano a chi è già dentro. Io voglio dare a studenti, neolaureati e chi cambia strada una
                 sequenza pratica: cosa fare questa settimana, non un altro pezzo di teoria.
@@ -148,7 +146,7 @@ export default function HomePage() {
         <div className="container" style={{ maxWidth: 640 }}>
           <CareerReveal>
             <SectionHead
-              title="La checklist dei primi 7 giorni."
+              title="La checklist dei primi 7 giorni"
               lead="Lascia l’email: ti mandiamo la checklist e i prossimi passi. Niente spam, solo orientamento."
             />
             <AccessForm />

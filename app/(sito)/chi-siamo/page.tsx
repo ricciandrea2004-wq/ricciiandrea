@@ -13,8 +13,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="Chi siamo"
-        title="Andrea Ricci. Competia è il progetto con cui aiuto chi deve partire."
-        lead="Personal branding chiaro: una voce, un metodo, tre pilastri — carriera, soldi, contesto. Niente guru, niente scorciatoie."
+        title="Andrea Ricci e Competia, per chi deve partire"
+        lead="Una voce, un metodo, tre pilastri — carriera, soldi, contesto. Niente guru, niente scorciatoie."
       />
 
       <section className="section section--border">
@@ -67,7 +67,7 @@ export default function AboutPage() {
       </section>
 
       <CtaBand
-        title="Se stai iniziando, iniziamo da qui."
+        title="Se stai iniziando, iniziamo da qui"
         text="Scarica la checklist o esplora le guide. Poi, se vuoi, scrivimi."
       />
     </>

@@ -73,7 +73,7 @@ export function SectionHead({ title, lead }: { title: string; lead?: string }) {
 }
 
 export function CtaBand({
-  title = "Inizia dai prossimi sette giorni.",
+  title = "Inizia dai prossimi sette giorni",
   text = "Scarica la checklist gratuita: un passo al giorno per orientarti su lavoro, CV e prime candidature.",
 }: {
   title?: string;
