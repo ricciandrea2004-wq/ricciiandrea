@@ -135,10 +135,11 @@
     --text-tertiary: rgba(248, 250, 252, 0.45);
     --border: rgba(248, 250, 252, 0.1);
     --border-strong: rgba(248, 250, 252, 0.18);
-    --accent: #2dd4bf;
-    --accent-hover: #5eead4;
+    --accent: #0f766e;
+    --accent-hover: #14b8a6;
     --accent-text: #5eead4;
     --accent-soft: rgba(45, 212, 191, 0.14);
+    --on-accent: #f8fafc;
     --logo-tile: #e2e8f0;
     --logo-glyph: #0b1220;
     --logo-dot: #2dd4bf;
@@ -186,10 +187,11 @@
   --text-tertiary: rgba(248, 250, 252, 0.45);
   --border: rgba(248, 250, 252, 0.1);
   --border-strong: rgba(248, 250, 252, 0.18);
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
+  --accent: #0f766e;
+  --accent-hover: #14b8a6;
   --accent-text: #5eead4;
   --accent-soft: rgba(45, 212, 191, 0.14);
+  --on-accent: #f8fafc;
   --logo-tile: #e2e8f0;
   --logo-glyph: #0b1220;
   --logo-dot: #2dd4bf;
