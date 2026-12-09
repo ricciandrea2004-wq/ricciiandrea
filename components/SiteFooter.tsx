@@ -12,8 +12,12 @@ export default function SiteFooter() {
             <Link href="/" className="logo">
               <AnimatedLogo trigger="view" />
             </Link>
-            <p className="muted" style={{ marginTop: 12, maxWidth: 300 }}>
-              Segnali competitivi su prezzi, assortimento e promozioni, sempre con la fonte.
+            <p className="muted" style={{ marginTop: 12, maxWidth: 320 }}>
+              Competia aiuta chi non sa da dove iniziare: carriera, soldi e contesto economico, con passi concreti.
+            </p>
+            <p className="site-disclaimer">
+              Contenuti a scopo informativo ed educativo. Non costituiscono consulenza finanziaria, fiscale, legale o di
+              carriera personalizzata.
             </p>
           </div>
           {footerGroups.map((g) => (
@@ -30,7 +34,7 @@ export default function SiteFooter() {
           ))}
         </div>
         <div className="footer-bottom">
-          <span>© 2026 competia.work</span>
+          <span>© 2026 Competia · Andrea Ricci</span>
           <ThemeSwitch />
         </div>
       </div>

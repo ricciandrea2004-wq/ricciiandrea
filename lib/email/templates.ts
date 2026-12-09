@@ -46,38 +46,121 @@ const others = (n: number) => (n === 1 ? "E un altro nello spazio di lavoro." : 
 export type RichiestaRicevuta = Record<string, never>;
 
 function richiestaRicevuta(_: RichiestaRicevuta, ctx: Ctx): Rendered {
-  const subject = "Abbiamo ricevuto la tua richiesta di accesso";
-  const reason = "Ricevi questa email perché questo indirizzo ha chiesto l'accesso su competia.work. Se non sei stato tu, puoi ignorarla.";
+  const subject = "La tua checklist Competia — primi 7 giorni";
+  const reason =
+    "Ricevi questa email perché questo indirizzo ha chiesto la checklist su competia.work. Se non sei stato tu, puoi ignorarla.";
   const steps = [
-    "Ti scriviamo quando si apre un posto nel programma pilota.",
-    "Configuriamo insieme i primi competitor e le prime fonti.",
-    "Ricevi il link per entrare nel tuo spazio di lavoro.",
+    "Apri subito la checklist stampabile e fai il Giorno 1.",
+    "Nei prossimi giorni ti mandiamo tre spunti brevi (CV, colloquio, soldi).",
+    "Quando vuoi, rispondi a questa email e scrivi ad Andrea.",
   ];
   const html = layout({
     ctx,
     title: subject,
-    preheader: "Ti scriviamo appena si apre un posto nel programma pilota.",
+    preheader: "Checklist pronta + tre email di orientamento in arrivo.",
     reason,
     body: [
-      hero(ctx, "richiesta", "Richiesta ricevuta"),
-      h1("Richiesta ricevuta."),
-      p("Grazie per aver chiesto l'accesso a Competia. Lavoriamo con pochi team alla volta, così possiamo seguire bene ognuno."),
+      hero(ctx, "richiesta", "Checklist"),
+      h1("Ecco la tua checklist."),
+      p("Grazie per aver iniziato con Competia. Orientamento pratico su carriera, soldi e contesto — senza jargon."),
       h2("Cosa succede dopo"),
       callout(steps.map((s, i) => pHtml(`${strong(`${i + 1}.`)}&nbsp; ${esc(s)}`, "text", 15)).join("")),
-      p("Nel frattempo puoi vedere come funziona il prodotto, dalla fonte al briefing.", "secondary", 15),
-      button(`${ctx.site}/prodotto`, "Scopri il prodotto"),
+      button(`${ctx.site}/checklist`, "Apri la checklist"),
+      p(`Oppure vai alle ${link(`${ctx.site}/guide?hub=carriera`, "guide carriera")}.`, "secondary", 15),
     ].join("\n"),
   });
   const text = textLayout(
     [
       "Ciao,",
       "",
-      "grazie per aver chiesto l'accesso a Competia. Lavoriamo con pochi team alla volta, così possiamo seguire bene ognuno.",
+      "grazie per aver chiesto la checklist Competia.",
       "",
       "Cosa succede dopo:",
       ...steps.map((s, i) => `${i + 1}. ${s}`),
       "",
-      `Nel frattempo puoi vedere come funziona il prodotto: ${ctx.site}/prodotto`,
+      `Checklist: ${ctx.site}/checklist`,
+      `Guide: ${ctx.site}/guide?hub=carriera`,
+    ],
+    reason,
+    ctx.site,
+  );
+  return { subject, html, text };
+}
+
+// ——— Nurture carriera (3 email) ————————————————————————————————————————————————
+
+export type NurtureCarriera = { giorno?: number };
+
+function nurtureCv(_: NurtureCarriera, ctx: Ctx): Rendered {
+  const subject = "Competia · Giorno 2–4: un CV che mostra risultati";
+  const reason = "Fa parte della sequenza dopo la checklist Competia. Puoi annullare rispondendo «stop».";
+  const html = layout({
+    ctx,
+    title: subject,
+    preheader: "Tre regole per un CV che si legge in dieci secondi.",
+    reason,
+    body: [
+      hero(ctx, "richiesta", "Nurture"),
+      h1("Il CV parla di risultati, non di mansioni."),
+      p("Apri ogni voce con un verbo d’azione, quantifica dove puoi e adatta le parole chiave all’annuncio."),
+      button(`${ctx.site}/guide/cv-risultati`, "Leggi la guida CV"),
+    ].join("\n"),
+  });
+  const text = textLayout(
+    ["Ciao,", "", "Tre regole per il CV: verbo d’azione, numeri, parole dell’annuncio.", "", `${ctx.site}/guide/cv-risultati`],
+    reason,
+    ctx.site,
+  );
+  return { subject, html, text };
+}
+
+function nurtureColloquio(_: NurtureCarriera, ctx: Ctx): Rendered {
+  const subject = "Competia · Preparare il colloquio senza improvvisare";
+  const reason = "Fa parte della sequenza dopo la checklist Competia. Puoi annullare rispondendo «stop».";
+  const html = layout({
+    ctx,
+    title: subject,
+    preheader: "Metodo STAR e due domande da fare tu.",
+    reason,
+    body: [
+      hero(ctx, "richiesta", "Nurture"),
+      h1("Preparazione batte talento improvvisato."),
+      p("Studia azienda e ruolo, prepara tre storie STAR e due domande sul team. Dopo, un messaggio breve di ringraziamento."),
+      button(`${ctx.site}/guide/preparare-colloquio`, "Guida colloquio"),
+    ].join("\n"),
+  });
+  const text = textLayout(
+    ["Ciao,", "", "Prepara tre storie STAR e due domande sul ruolo.", "", `${ctx.site}/guide/preparare-colloquio`],
+    reason,
+    ctx.site,
+  );
+  return { subject, html, text };
+}
+
+function nurtureSoldi(_: NurtureCarriera, ctx: Ctx): Rendered {
+  const subject = "Competia · Soldi e lavoro: da dove partire";
+  const reason = "Fa parte della sequenza dopo la checklist Competia. Puoi annullare rispondendo «stop».";
+  const html = layout({
+    ctx,
+    title: subject,
+    preheader: "Bilancio e fondo emergenza prima di tutto.",
+    reason,
+    body: [
+      hero(ctx, "richiesta", "Nurture"),
+      h1("Anche i soldi fanno parte della mappa."),
+      p("Se stai entrando nel lavoro, chiarisci entrate/uscite e un piccolo fondo emergenza. Poi, solo dopo, il resto."),
+      button(`${ctx.site}/guide/bilancio-mensile`, "Guida bilancio"),
+      p(`Approfondisci anche il ${link(`${ctx.site}/guide/fondo-emergenza`, "fondo di emergenza")}.`, "secondary", 15),
+    ].join("\n"),
+  });
+  const text = textLayout(
+    [
+      "Ciao,",
+      "",
+      "Parti da bilancio e fondo emergenza.",
+      "",
+      `${ctx.site}/guide/bilancio-mensile`,
+      `${ctx.site}/guide/fondo-emergenza`,
     ],
     reason,
     ctx.site,
@@ -442,6 +525,9 @@ function sitoNonRisponde(d: SitoNonRisponde, ctx: Ctx): Rendered {
 
 export type EmailData = {
   "richiesta-ricevuta": RichiestaRicevuta;
+  "nurture-cv": NurtureCarriera;
+  "nurture-colloquio": NurtureCarriera;
+  "nurture-soldi": NurtureCarriera;
   "accesso-approvato": AccessoApprovato;
   "link-accesso": LinkAccesso;
   benvenuto: Benvenuto;
@@ -454,6 +540,9 @@ export type EmailKind = keyof EmailData;
 
 const renderers: { [K in EmailKind]: (d: EmailData[K], ctx: Ctx) => Rendered } = {
   "richiesta-ricevuta": richiestaRicevuta,
+  "nurture-cv": nurtureCv,
+  "nurture-colloquio": nurtureColloquio,
+  "nurture-soldi": nurtureSoldi,
   "accesso-approvato": accessoApprovato,
   "link-accesso": linkAccesso,
   benvenuto,

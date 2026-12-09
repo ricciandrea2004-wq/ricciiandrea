@@ -2,27 +2,36 @@ import type { IconName } from "@/components/Icon";
 
 export type NavLink = { href: string; label: string; description?: string; icon?: IconName };
 
-export const productLinks: NavLink[] = [
-  { href: "/prodotto", label: "Panoramica", description: "Dalla fonte al briefing", icon: "layers" },
-  { href: "/prodotto/segnali", label: "Segnali", description: "Prezzo, assortimento, promozioni", icon: "signal" },
-  { href: "/prodotto/fonti", label: "Fonti", description: "Ogni dato con la sua pagina", icon: "source" },
-  { href: "/prodotto/briefing", label: "Briefing", description: "Documenti che si possono verificare", icon: "doc" },
+export const hubLinks: NavLink[] = [
+  { href: "/guide?hub=carriera", label: "Carriera", description: "Direzione, CV, colloqui, rete", icon: "target" },
+  { href: "/guide?hub=finanza", label: "Finanza", description: "Soldi, bilancio, basi di investimento", icon: "layers" },
+  { href: "/guide?hub=economia", label: "Economia", description: "PIL, inflazione, contesto", icon: "signal" },
 ];
 
-// "Per chi" and "Prezzi" are not in the navigation until Andrea decides their phase.
 export const headerLinks: NavLink[] = [
-  { href: "/chi-siamo", label: "Chi siamo" },
-  { href: "/contatti", label: "Contatti" },
+  { href: "/percorso", label: "Percorso" },
+  { href: "/guide", label: "Guide" },
+  { href: "/risorse", label: "Risorse" },
+  { href: "/percorsi", label: "Percorsi" },
+  { href: "/chi-siamo", label: "Andrea" },
 ];
 
 export const footerGroups: { title: string; links: NavLink[] }[] = [
-  { title: "Prodotto", links: productLinks.slice(1) },
   {
-    title: "Azienda",
+    title: "Orientamento",
     links: [
-      { href: "/chi-siamo", label: "Chi siamo" },
+      { href: "/percorso", label: "Da dove inizio" },
+      { href: "/guide", label: "Tutte le guide" },
+      { href: "/risorse", label: "Risorse" },
+      { href: "/percorsi", label: "Dipendente, freelance, impresa" },
+    ],
+  },
+  {
+    title: "Competia",
+    links: [
+      { href: "/chi-siamo", label: "Chi siamo · Andrea Ricci" },
       { href: "/contatti", label: "Contatti" },
-      { href: "/richiedi-accesso", label: "Richiedi accesso" },
+      { href: "/inizia", label: "Checklist 7 giorni" },
     ],
   },
   {
@@ -35,9 +44,13 @@ export const footerGroups: { title: string; links: NavLink[] }[] = [
   },
 ];
 
+/** Legacy workspace nav — kept for /app routes, not used on public marketing. */
 export const workspaceLinks: (NavLink & { icon: IconName })[] = [
   { href: "/app/segnali", label: "Segnali", icon: "signal" },
   { href: "/app/fonti", label: "Fonti", icon: "source" },
   { href: "/app/competitor", label: "Competitor", icon: "target" },
   { href: "/app/briefing", label: "Briefing", icon: "doc" },
 ];
+
+/** @deprecated B2B product nav — redirects handle old URLs */
+export const productLinks: NavLink[] = hubLinks;

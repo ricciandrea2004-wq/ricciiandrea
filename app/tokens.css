@@ -1,77 +1,83 @@
-/* Copia di competia/design-system/tokens.css: aggiornare insieme. */
-/* Competia design system v0.1 · token e animazioni (ispirato a Notion).
-   Documentazione: ./README.md
-   Tema: segue il sistema; si forza con <html data-theme="light|dark">. */
+/* Competia design system · carriera premium (v1 riposizionamento).
+   Tema: chiaro di default; scuro via sistema o <html data-theme="dark">. */
 
 :root {
   color-scheme: light;
 
-  /* Neutri */
-  --bg: #ffffff;
-  --bg-subtle: #f7f7f5;
+  --bg: #f3f6fb;
+  --bg-subtle: #e8eef7;
   --bg-raised: #ffffff;
-  --bg-hover: rgba(55, 53, 47, 0.06);
-  --bg-active: rgba(55, 53, 47, 0.1);
-  --text: #37352f;
-  --text-secondary: rgba(55, 53, 47, 0.72);
-  --text-tertiary: rgba(55, 53, 47, 0.45);
-  --border: rgba(55, 53, 47, 0.09);
-  --border-strong: rgba(55, 53, 47, 0.16);
+  --bg-hover: rgba(15, 23, 42, 0.05);
+  --bg-active: rgba(15, 23, 42, 0.09);
+  --text: #0f172a;
+  --text-secondary: rgba(15, 23, 42, 0.72);
+  --text-tertiary: rgba(15, 23, 42, 0.48);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
 
-  /* Accento */
-  --accent: #1a6fd0;          /* riempimento del primario */
-  --accent-hover: #155db0;
-  --accent-text: #1a6fd0;     /* link, focus, icone attive */
-  --accent-soft: rgba(26, 111, 208, 0.1);
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --accent-text: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.12);
   --on-accent: #ffffff;
 
-  /* Logo: il simbolo "c." si inverte nel tema scuro, come il favicon */
-  --logo-tile: #37352f;
+  --logo-tile: #0f172a;
   --logo-glyph: #ffffff;
-  --logo-dot: #5aa5e6;
+  --logo-dot: #14b8a6;
 
-  /* Superficie inchiostro: le sezioni scure delle pagine pubbliche (classe .ink) */
-  --ink: #1d1c1a;
-  /* Fascia piena nel colore d'accento (pagine pubbliche); nel tema scuro un po' più profonda */
-  --accent-band: #1a6fd0;
+  --ink: #0b1220;
+  --accent-band: #0f766e;
 
-  /* Tag: testo / sfondo */
-  --tag-gray: #6b6a66;    --tag-gray-bg: #f1f1ef;
-  --tag-blue: #2b6f99;    --tag-blue-bg: #e7f3f8;
-  --tag-purple: #7c4fa3;  --tag-purple-bg: #f4f0f7;
-  --tag-orange: #a35508;  --tag-orange-bg: #fbecdd;
-  --tag-yellow: #8f6514;  --tag-yellow-bg: #fbf3db;
-  --tag-green: #3a7154;   --tag-green-bg: #edf3ec;
-  --tag-red: #c13e39;     --tag-red-bg: #fdebec;
+  --hero-glow-a: rgba(20, 184, 166, 0.35);
+  --hero-glow-b: rgba(14, 165, 233, 0.22);
+  --hero-glow-c: rgba(15, 23, 42, 0.08);
 
-  /* Tipografia: lo stack di notion.com (verificato il 2026-10-09). Notion usa NotionInter,
-     la sua Inter personalizzata e non distribuita; noi carichiamo Inter, che è il primo
-     fallback di Notion, e teniamo la stessa catena di fallback e le stesse feature. */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-mono: "iA Writer Mono", Nitti, ui-monospace, SFMono-Regular, Menlo, Consolas, Courier, monospace;
-  --font-features: "lnum" 1, "locl" 0;
-  /* Contrasto di peso: titoli pubblici a 800, sezioni a 700, testo a 400. */
-  --weight-display: 800;
+  --tag-gray: #64748b;
+  --tag-gray-bg: #e2e8f0;
+  --tag-blue: #0369a1;
+  --tag-blue-bg: #e0f2fe;
+  --tag-purple: #0f766e;
+  --tag-purple-bg: #ccfbf1;
+  --tag-orange: #b45309;
+  --tag-orange-bg: #ffedd5;
+  --tag-yellow: #a16207;
+  --tag-yellow-bg: #fef9c3;
+  --tag-green: #047857;
+  --tag-green-bg: #d1fae5;
+  --tag-red: #b91c1c;
+  --tag-red-bg: #fee2e2;
+
+  --cat-carriera: #b45309;
+  --cat-carriera-bg: #ffedd5;
+  --cat-finanza: #0f766e;
+  --cat-finanza-bg: #ccfbf1;
+  --cat-economia: #0369a1;
+  --cat-economia-bg: #e0f2fe;
+
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-features: "ss01" 1, "cv11" 1;
+  --weight-display: 600;
   --weight-heading: 700;
-  --text-display: clamp(40px, 6.4vw, 76px);
-  --text-section: clamp(28px, 3.6vw, 44px); /* titoli di sezione delle pagine pubbliche */
+  --text-display: clamp(42px, 7vw, 84px);
+  --text-section: clamp(30px, 4vw, 48px);
   --text-h1: 40px;
   --text-h2: 30px;
-  --text-h3: 24px;
-  --text-h4: 20px;
+  --text-h3: 22px;
+  --text-h4: 18px;
   --text-lg: 18px;
   --text-base: 16px;
   --text-sm: 14px;
   --text-xs: 12px;
-  --leading-tight: 1.2;
-  --leading-snug: 1.4;
-  --leading-body: 1.6;
-  --tracking-display: -0.035em;
-  --tracking-title: -0.025em;
-  --tracking-heading: -0.02em;
-  --measure: 68ch;
+  --leading-tight: 1.12;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+  --tracking-display: -0.03em;
+  --tracking-title: -0.02em;
+  --tracking-heading: -0.015em;
+  --measure: 64ch;
 
-  /* Spaziatura (base 4) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -83,193 +89,256 @@
   --space-9: 96px;
   --space-10: 128px;
 
-  /* Layout */
   --width-page: 720px;
   --width-wide: 1120px;
   --sidebar: 248px;
   --gutter: 16px;
 
-  /* Raggi */
-  --radius-xs: 3px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-full: 999px;
 
-  /* Ombre */
-  --shadow-sm: 0 0 0 1px rgba(15, 15, 15, 0.04), 0 2px 4px rgba(15, 15, 15, 0.04);
-  --shadow-md: 0 0 0 1px rgba(15, 15, 15, 0.05), 0 3px 6px rgba(15, 15, 15, 0.08), 0 9px 24px rgba(15, 15, 15, 0.12);
-  --shadow-lg: 0 0 0 1px rgba(15, 15, 15, 0.05), 0 5px 10px rgba(15, 15, 15, 0.1), 0 15px 40px rgba(15, 15, 15, 0.18);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.12);
 
-  /* Movimento */
   --dur-instant: 80ms;
   --dur-fast: 140ms;
-  --dur-base: 200ms;
-  --dur-slow: 280ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --shift-sm: 4px;
-  --shift-md: 8px;
-  --stagger: 40ms;
+  --shift-sm: 6px;
+  --shift-md: 14px;
+  --stagger: 55ms;
 }
 
 @media (min-width: 768px) {
-  :root { --gutter: 24px; }
+  :root {
+    --gutter: 24px;
+  }
 }
 
-/* Tema scuro: stessi valori in due blocchi (sistema e forzato). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #191919;
-    --bg-subtle: #202020;
-    --bg-raised: #252525;
-    --bg-hover: rgba(255, 255, 255, 0.055);
-    --bg-active: rgba(255, 255, 255, 0.09);
-    --text: rgba(255, 255, 255, 0.86);
-    --text-secondary: rgba(255, 255, 255, 0.56);
-    --text-tertiary: rgba(255, 255, 255, 0.38);
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.14);
-    --accent: #1a6fd0;
-    --accent-hover: #2577d6;
-    --accent-text: #5aa5e6;
-    --accent-soft: rgba(90, 165, 230, 0.16);
-    --logo-tile: #dfdfde;
-    --logo-glyph: #191919;
-    --logo-dot: #1a6fd0;
-    --ink: #0f0f0e;
-    --accent-band: #1659a8;
-    --tag-gray: #a5a5a5;    --tag-gray-bg: #2f2f2f;
-    --tag-blue: #6cb3e0;    --tag-blue-bg: #143a4e;
-    --tag-purple: #b896e6;  --tag-purple-bg: #3c2d49;
-    --tag-orange: #ffa95c;  --tag-orange-bg: #5c3b23;
-    --tag-yellow: #f2cf5b;  --tag-yellow-bg: #564328;
-    --tag-green: #6fc2a6;   --tag-green-bg: #243d30;
-    --tag-red: #ff8a80;     --tag-red-bg: #522e2a;
-    --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 3px 6px rgba(0, 0, 0, 0.3), 0 9px 24px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 5px 10px rgba(0, 0, 0, 0.35), 0 15px 40px rgba(0, 0, 0, 0.5);
+    --bg: #0b1220;
+    --bg-subtle: #121a2b;
+    --bg-raised: #162033;
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --bg-active: rgba(255, 255, 255, 0.1);
+    --text: rgba(248, 250, 252, 0.92);
+    --text-secondary: rgba(248, 250, 252, 0.68);
+    --text-tertiary: rgba(248, 250, 252, 0.45);
+    --border: rgba(248, 250, 252, 0.1);
+    --border-strong: rgba(248, 250, 252, 0.18);
+    --accent: #0f766e;
+    --accent-hover: #14b8a6;
+    --accent-text: #5eead4;
+    --accent-soft: rgba(45, 212, 191, 0.14);
+    --on-accent: #f8fafc;
+    --logo-tile: #e2e8f0;
+    --logo-glyph: #0b1220;
+    --logo-dot: #2dd4bf;
+    --ink: #060a12;
+    --accent-band: #0f766e;
+    --hero-glow-a: rgba(45, 212, 191, 0.2);
+    --hero-glow-b: rgba(56, 189, 248, 0.14);
+    --hero-glow-c: rgba(255, 255, 255, 0.04);
+    --cat-carriera: #fdba74;
+    --cat-carriera-bg: #431407;
+    --cat-finanza: #5eead4;
+    --cat-finanza-bg: #134e4a;
+    --cat-economia: #7dd3fc;
+    --cat-economia-bg: #0c4a6e;
+    --tag-gray: #94a3b8;
+    --tag-gray-bg: #1e293b;
+    --tag-blue: #7dd3fc;
+    --tag-blue-bg: #0c4a6e;
+    --tag-purple: #5eead4;
+    --tag-purple-bg: #134e4a;
+    --tag-orange: #fdba74;
+    --tag-orange-bg: #7c2d12;
+    --tag-yellow: #fde047;
+    --tag-yellow-bg: #713f12;
+    --tag-green: #6ee7b7;
+    --tag-green-bg: #064e3b;
+    --tag-red: #fca5a5;
+    --tag-red-bg: #7f1d1d;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 28px 56px rgba(0, 0, 0, 0.45);
   }
 }
 
 :root[data-theme="dark"],
 .ink {
   color-scheme: dark;
-  --bg: #191919;
-  --bg-subtle: #202020;
-  --bg-raised: #252525;
-  --bg-hover: rgba(255, 255, 255, 0.055);
-  --bg-active: rgba(255, 255, 255, 0.09);
-  --text: rgba(255, 255, 255, 0.86);
-  --text-secondary: rgba(255, 255, 255, 0.56);
-  --text-tertiary: rgba(255, 255, 255, 0.38);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --accent: #1a6fd0;
-  --accent-hover: #2577d6;
-  --accent-text: #5aa5e6;
-  --accent-soft: rgba(90, 165, 230, 0.16);
-  --logo-tile: #dfdfde;
-  --logo-glyph: #191919;
-  --logo-dot: #1a6fd0;
-  --tag-gray: #a5a5a5;    --tag-gray-bg: #2f2f2f;
-  --tag-blue: #6cb3e0;    --tag-blue-bg: #143a4e;
-  --tag-purple: #b896e6;  --tag-purple-bg: #3c2d49;
-  --tag-orange: #ffa95c;  --tag-orange-bg: #5c3b23;
-  --tag-yellow: #f2cf5b;  --tag-yellow-bg: #564328;
-  --tag-green: #6fc2a6;   --tag-green-bg: #243d30;
-  --tag-red: #ff8a80;     --tag-red-bg: #522e2a;
-  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 3px 6px rgba(0, 0, 0, 0.3), 0 9px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 5px 10px rgba(0, 0, 0, 0.35), 0 15px 40px rgba(0, 0, 0, 0.5);
+  --bg: #0b1220;
+  --bg-subtle: #121a2b;
+  --bg-raised: #162033;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.1);
+  --text: rgba(248, 250, 252, 0.92);
+  --text-secondary: rgba(248, 250, 252, 0.68);
+  --text-tertiary: rgba(248, 250, 252, 0.45);
+  --border: rgba(248, 250, 252, 0.1);
+  --border-strong: rgba(248, 250, 252, 0.18);
+  --accent: #0f766e;
+  --accent-hover: #14b8a6;
+  --accent-text: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --on-accent: #f8fafc;
+  --logo-tile: #e2e8f0;
+  --logo-glyph: #0b1220;
+  --logo-dot: #2dd4bf;
+  --cat-carriera: #fdba74;
+  --cat-carriera-bg: #431407;
+  --cat-finanza: #5eead4;
+  --cat-finanza-bg: #134e4a;
+  --cat-economia: #7dd3fc;
+  --cat-economia-bg: #0c4a6e;
 }
 
-/* Superficie inchiostro: prende i token del tema scuro (blocco qui sopra) in qualunque tema,
-   così testo, tag, logo e moduli restano leggibili. Nel tema scuro è più profonda della pagina. */
 :root[data-theme="dark"] {
-  --ink: #0f0f0e;
-  --accent-band: #1659a8;
+  --ink: #060a12;
+  --accent-band: #0f766e;
 }
 
 .ink {
   --bg: var(--ink);
-  --bg-subtle: color-mix(in srgb, var(--ink) 92%, #ffffff);
-  --bg-raised: color-mix(in srgb, var(--ink) 88%, #ffffff);
+  --bg-subtle: color-mix(in srgb, var(--ink) 90%, #ffffff);
+  --bg-raised: color-mix(in srgb, var(--ink) 85%, #ffffff);
   background: var(--bg);
   color: var(--text);
 }
 
-/* ---------- Animazioni ---------- */
-
 @keyframes ds-fade-up {
-  from { opacity: 0; transform: translateY(var(--shift-md)); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-md));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes ds-pop-in {
-  from { opacity: 0; transform: translateY(calc(var(--shift-sm) * -1)) scale(0.98); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--shift-sm) * -1)) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes ds-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes ds-pulse {
-  50% { opacity: 0.55; }
+  50% {
+    opacity: 0.55;
+  }
 }
 
-/* Sezione pubblica che entra in vista: aggiungere .is-visible via IntersectionObserver. */
-.ds-reveal { opacity: 0; }
-.ds-reveal.is-visible { animation: ds-fade-up var(--dur-slow) var(--ease-out) both; }
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.05);
+  }
+}
 
-/* Elenco a cascata: impostare style="--i: n" sui figli (0..5). */
-.ds-stagger > * { animation: ds-fade-up var(--dur-slow) var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 5) * var(--stagger)); }
-
-/* Menu, popover, tooltip. */
-.ds-pop { transform-origin: top left; animation: ds-pop-in var(--dur-base) var(--ease-out) both; }
-
-/* Dialogo: velo + pannello. */
-.ds-dialog-backdrop { animation: ds-fade-in var(--dur-slow) var(--ease-out) both; }
-.ds-dialog { animation: ds-fade-up var(--dur-slow) var(--ease-out) both; }
-
-/* Toast. */
-.ds-toast { animation: ds-fade-up var(--dur-base) var(--ease-out) both; }
-
-/* Cambio pagina nel workspace: solo fade. */
-.ds-page { animation: ds-fade-in var(--dur-fast) var(--ease-out) both; }
-
-/* Toggle: <details class="ds-toggle"><summary>…</summary>…</details> */
-.ds-toggle > summary { list-style: none; cursor: pointer; }
-.ds-toggle > summary::-webkit-details-marker { display: none; }
+.ds-reveal {
+  opacity: 0;
+}
+.ds-reveal.is-visible {
+  animation: ds-fade-up var(--dur-slow) var(--ease-out) both;
+}
+.ds-stagger > * {
+  animation: ds-fade-up var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 5) * var(--stagger));
+}
+.ds-pop {
+  transform-origin: top left;
+  animation: ds-pop-in var(--dur-base) var(--ease-out) both;
+}
+.ds-dialog-backdrop {
+  animation: ds-fade-in var(--dur-slow) var(--ease-out) both;
+}
+.ds-dialog {
+  animation: ds-fade-up var(--dur-slow) var(--ease-out) both;
+}
+.ds-toast {
+  animation: ds-fade-up var(--dur-base) var(--ease-out) both;
+}
+.ds-page {
+  animation: ds-fade-in var(--dur-fast) var(--ease-out) both;
+}
+.ds-toggle > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ds-toggle > summary::-webkit-details-marker {
+  display: none;
+}
 .ds-toggle > summary::before {
   content: "";
   display: inline-block;
-  width: 0; height: 0;
+  width: 0;
+  height: 0;
   margin-right: var(--space-2);
   border-left: 5px solid currentColor;
   border-top: 4px solid transparent;
   border-bottom: 4px solid transparent;
   transition: transform var(--dur-fast) var(--ease-out);
 }
-.ds-toggle[open] > summary::before { transform: rotate(90deg); }
-.ds-toggle[open] > :not(summary) { animation: ds-fade-in var(--dur-base) var(--ease-out) both; }
+.ds-toggle[open] > summary::before {
+  transform: rotate(90deg);
+}
+.ds-toggle[open] > :not(summary) {
+  animation: ds-fade-in var(--dur-base) var(--ease-out) both;
+}
+.ds-skeleton {
+  background: var(--bg-hover);
+  border-radius: var(--radius-sm);
+  animation: ds-pulse 1.2s ease-in-out infinite;
+}
 
-/* Skeleton di caricamento. */
-.ds-skeleton { background: var(--bg-hover); border-radius: var(--radius-sm); animation: ds-pulse 1.2s ease-in-out infinite; }
-
-/* Movimento ridotto: niente traslazioni o scale, solo opacità brevissima. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: var(--dur-instant) !important;
     animation-delay: 0ms !important;
     transition-duration: var(--dur-instant) !important;
     scroll-behavior: auto !important;
   }
-  .ds-reveal.is-visible, .ds-stagger > *, .ds-pop, .ds-dialog, .ds-toast { animation-name: ds-fade-in; }
-  .ds-toggle > summary::before { transition: none; }
-  .ds-skeleton { animation: none; }
+  .ds-reveal.is-visible,
+  .ds-stagger > *,
+  .ds-pop,
+  .ds-dialog,
+  .ds-toast {
+    animation-name: ds-fade-in;
+  }
+  .ds-toggle > summary::before {
+    transition: none;
+  }
+  .ds-skeleton {
+    animation: none;
+  }
 }
