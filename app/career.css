@@ -34,24 +34,35 @@ body {
   display: flex;
   align-items: flex-end;
   padding: calc(var(--space-9) + 48px) 0 var(--space-9);
-  background:
-    radial-gradient(ellipse 80% 60% at 85% 20%, var(--hero-glow-a), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 10% 80%, var(--hero-glow-b), transparent 50%),
-    linear-gradient(160deg, var(--ink) 0%, #122033 45%, #0f3f3a 100%);
+  background: var(--ink);
   color: rgba(248, 250, 252, 0.94);
 }
 
-.career-hero::before {
+.career-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.career-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transform: scale(1.04);
+  animation: hero-drift 22s var(--ease-standard) infinite;
+}
+
+.career-hero::after {
   content: "";
   position: absolute;
-  inset: -20%;
-  background:
-    radial-gradient(circle at 70% 30%, var(--hero-glow-a), transparent 40%),
-    radial-gradient(circle at 20% 60%, var(--hero-glow-b), transparent 45%);
-  animation: hero-drift 18s var(--ease-standard) infinite;
-  opacity: 0.85;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(11, 18, 32, 0.92) 0%, rgba(11, 18, 32, 0.72) 42%, rgba(15, 63, 58, 0.55) 100%),
+    radial-gradient(ellipse 70% 50% at 85% 15%, var(--hero-glow-a), transparent 55%);
 }
 
 .career-hero .container {
