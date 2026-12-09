@@ -12,12 +12,12 @@ export default function PercorsoPage() {
     <>
       <PageHero
         eyebrow="Percorso"
-        title="Da dove vuoi partire?"
+        title="Da dove vuoi partire"
         lead="Tre porte, stesso metodo: passi concreti, senza jargon. Scegli ciò che ti blocca di più oggi."
       />
       <section className="section section--border">
         <div className="container">
-          <SectionHead title="Scegli una direzione" lead="Poi ti mostriamo le guide e la checklist." />
+          <SectionHead title="Scegli una direzione" lead="Poi ti mostriamo le guide e la checklist" />
           <PathWizard />
         </div>
       </section>

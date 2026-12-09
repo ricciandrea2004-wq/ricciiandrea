@@ -16,7 +16,7 @@ export default function GraziePage() {
           Fatto
         </p>
         <h1 className="display" style={{ "--i": 1 } as React.CSSProperties}>
-          Grazie. Ecco la tua checklist.
+          Grazie — ecco la tua checklist
         </h1>
         <p className="lead" style={{ "--i": 2, marginInline: "auto" } as React.CSSProperties}>
           Ti abbiamo inviato una conferma via email. Intanto puoi salvare o stampare questa pagina.
