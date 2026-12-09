@@ -12,8 +12,8 @@ export default function IniziaPage() {
   return (
     <>
       <PageHero
-        eyebrow="Funnel"
-        title="I primi 7 giorni, senza confusione."
+        eyebrow="Checklist"
+        title="I primi 7 giorni, senza confusione"
         lead="Lascia l’email: ti mandiamo la checklist e un messaggio di conferma. Poi la trovi anche qui sotto, subito."
       >
         <div style={{ maxWidth: 520 }}>
