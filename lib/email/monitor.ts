@@ -1,7 +1,7 @@
 // The site check behind the "sito non risponde" alert: a few public pages must answer 200.
 import type { Problema } from "./templates";
 
-export const CHECKED_PATHS = ["/", "/prodotto", "/richiedi-accesso", "/accedi", "/legale/privacy", "/lottie/logo.json"];
+export const CHECKED_PATHS = ["/", "/guide", "/inizia", "/chi-siamo", "/legale/privacy", "/lottie/logo.json"];
 
 export async function checkSite(site: string, timeoutMs = 10_000) {
   const urls = [...CHECKED_PATHS.map((p) => `${site}${p}`), site.replace("://www.", "://")];

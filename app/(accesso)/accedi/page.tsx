@@ -15,9 +15,9 @@ export default function LoginPage() {
       </div>
       <MagicLinkForm />
       <p className="small muted">
-        Non hai ancora un account?{" "}
-        <Link href="/richiedi-accesso" className="link">
-          Richiedi accesso
+        Stai cercando le guide carriera?{" "}
+        <Link href="/" className="link">
+          Torna a Competia
         </Link>
       </p>
     </div>

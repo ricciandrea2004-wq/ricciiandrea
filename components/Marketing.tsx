@@ -2,7 +2,17 @@ import Link from "next/link";
 import Icon, { type IconName } from "./Icon";
 import type { TagColor } from "@/lib/domain";
 
-export function PageHero({ eyebrow, title, lead, children }: { eyebrow?: string; title: string; lead?: string; children?: React.ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  lead,
+  children,
+}: {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  children?: React.ReactNode;
+}) {
   return (
     <section className="page-hero">
       <div className="container ds-stagger">
@@ -25,7 +35,6 @@ export function PageHero({ eyebrow, title, lead, children }: { eyebrow?: string;
   );
 }
 
-// `color` tints the icon with a tag colour; use it only where the colour has a fixed meaning (a signal category).
 export function Feature({
   icon,
   title,
@@ -63,7 +72,13 @@ export function SectionHead({ title, lead }: { title: string; lead?: string }) {
   );
 }
 
-export function CtaBand({ title = "Porta il prossimo briefing su segnali verificati.", text }: { title?: string; text?: string }) {
+export function CtaBand({
+  title = "Inizia dai prossimi sette giorni.",
+  text = "Scarica la checklist gratuita: un passo al giorno per orientarti su lavoro, CV e prime candidature.",
+}: {
+  title?: string;
+  text?: string;
+}) {
   return (
     <section className="section">
       <div className="container">
@@ -75,11 +90,11 @@ export function CtaBand({ title = "Porta il prossimo briefing su segnali verific
             </p>
           )}
           <div className="hero__actions" style={{ marginTop: 32 }}>
-            <Link href="/richiedi-accesso" className="btn btn-primary btn-lg">
-              Richiedi accesso
+            <Link href="/inizia" className="btn btn-primary btn-lg">
+              Scarica la checklist
             </Link>
             <Link href="/contatti" className="btn btn-secondary btn-lg">
-              Parla con noi
+              Scrivi ad Andrea
             </Link>
           </div>
         </div>

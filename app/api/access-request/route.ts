@@ -1,5 +1,4 @@
-// Same endpoint as competia/landing/app/api/access-request/route.ts (owned by the Supabase + Resend thread).
-// Keep the two in sync until the landing moves into this site.
+// Lead magnet Competia (checklist carriera): Supabase + Resend.
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -10,11 +9,14 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONFIRMATION_TEXT = [
   "Ciao,",
   "",
-  "grazie per aver richiesto l'accesso a competia.work. Ti scriveremo appena lo spazio di pilot sarà disponibile.",
+  "grazie per aver chiesto la checklist Competia «Primi 7 giorni di carriera».",
+  "La trovi subito su https://www.competia.work/checklist e nella pagina di ringraziamento dopo l'iscrizione.",
   "",
-  "Se non sei stato tu a fare questa richiesta, puoi ignorare questa email.",
+  "Nei prossimi giorni ti manderemo spunti brevi sulle guide (CV, colloquio, soldi).",
+  "Se non sei stato tu, ignora pure questa email.",
   "",
-  "competia.work",
+  "Andrea Ricci · Competia",
+  "https://www.competia.work",
 ].join("\n");
 
 function fail(error: string, status: number) {
@@ -42,8 +44,6 @@ export async function POST(request: Request) {
     return fail("Servizio non configurato. Riprova più tardi.", 500);
   }
 
-  // Global cap: the database allows at most 100 stored requests per hour, so a bot
-  // cannot send unlimited confirmation emails. Fails closed if the check itself fails.
   const cap = await fetch(`${supabaseUrl}/rest/v1/rpc/access_request_allowed`, {
     method: "POST",
     headers: { apikey: supabaseKey, "Content-Type": "application/json" },
@@ -57,7 +57,6 @@ export async function POST(request: Request) {
     return fail("Troppe richieste in poco tempo. Riprova tra un'ora.", 429);
   }
 
-  // Send the confirmation first: if it fails, nothing is stored and a retry is safe.
   const mail = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -67,7 +66,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from,
       to: [email],
-      subject: "Abbiamo ricevuto la tua richiesta di accesso",
+      subject: "La tua checklist Competia — primi 7 giorni",
       text: CONFIRMATION_TEXT,
     }),
     cache: "no-store",
@@ -76,8 +75,6 @@ export async function POST(request: Request) {
     return fail("Non siamo riusciti a inviare la conferma. Riprova tra poco.", 502);
   }
 
-  // The function gives the same answer whether or not the email is already on the list,
-  // so the form never reveals who has requested access.
   const insert = await fetch(`${supabaseUrl}/rest/v1/rpc/request_access`, {
     method: "POST",
     headers: {

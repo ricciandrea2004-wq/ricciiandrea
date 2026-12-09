@@ -2,16 +2,17 @@ import type { Metadata, Viewport } from "next";
 import { themeScript } from "@/components/ThemeSwitch";
 import "./tokens.css";
 import "./globals.css";
+import "./career.css";
 
-const description = "Segnali competitivi verificabili su prezzi, assortimento e promozioni, collegati alle fonti.";
+const description =
+  "Competia: orientamento pratico per iniziare la carriera, capire i soldi e leggere l’economia. Guide chiare di Andrea Ricci.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.competia.work"),
-  title: { default: "competia.work · Intelligence commerciale B2B", template: "%s · competia.work" },
+  title: { default: "Competia · Inizia la tua carriera", template: "%s · Competia" },
   description,
-  applicationName: "competia.work",
-  openGraph: { type: "website", locale: "it_IT", siteName: "competia.work", description },
-  // The Open Graph image is app/opengraph-image.png (built by scripts/brand/render.mjs).
+  applicationName: "Competia",
+  openGraph: { type: "website", locale: "it_IT", siteName: "Competia", description },
   twitter: { card: "summary_large_image" },
   icons: {
     icon: [
@@ -26,8 +27,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#191919" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
 };
 
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         />
       </head>
       <body>{children}</body>

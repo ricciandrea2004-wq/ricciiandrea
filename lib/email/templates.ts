@@ -61,23 +61,23 @@ function richiestaRicevuta(_: RichiestaRicevuta, ctx: Ctx): Rendered {
     body: [
       hero(ctx, "richiesta", "Richiesta ricevuta"),
       h1("Richiesta ricevuta."),
-      p("Grazie per aver chiesto l'accesso a Competia. Lavoriamo con pochi team alla volta, così possiamo seguire bene ognuno."),
+      p("Grazie per aver chiesto la checklist Competia. Ecco i prossimi passi per orientarti su carriera, soldi e contesto."),
       h2("Cosa succede dopo"),
       callout(steps.map((s, i) => pHtml(`${strong(`${i + 1}.`)}&nbsp; ${esc(s)}`, "text", 15)).join("")),
-      p("Nel frattempo puoi vedere come funziona il prodotto, dalla fonte al briefing.", "secondary", 15),
-      button(`${ctx.site}/prodotto`, "Scopri il prodotto"),
+      p("Nel frattempo apri le guide carriera e la checklist stampabile.", "secondary", 15),
+      button(`${ctx.site}/guide?hub=carriera`, "Apri le guide"),
     ].join("\n"),
   });
   const text = textLayout(
     [
       "Ciao,",
       "",
-      "grazie per aver chiesto l'accesso a Competia. Lavoriamo con pochi team alla volta, così possiamo seguire bene ognuno.",
+      "grazie per aver chiesto la checklist Competia. Ecco i prossimi passi per orientarti su carriera, soldi e contesto.",
       "",
       "Cosa succede dopo:",
       ...steps.map((s, i) => `${i + 1}. ${s}`),
       "",
-      `Nel frattempo puoi vedere come funziona il prodotto: ${ctx.site}/prodotto`,
+      `Nel frattempo apri le guide: ${ctx.site}/guide?hub=carriera`,
     ],
     reason,
     ctx.site,

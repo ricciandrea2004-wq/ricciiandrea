@@ -17,7 +17,8 @@ export default function PrivacyPage() {
       <h2>Quali dati raccogliamo</h2>
       <ul>
         <li>
-          <strong>Richiesta di accesso:</strong> l&apos;email di lavoro che inserisci nel modulo e la data della richiesta.
+          <strong>Checklist / iscrizione:</strong> l&apos;email che inserisci nel modulo della checklist carriera e la data
+          della richiesta.
         </li>
         <li>
           <strong>Account:</strong> nome, email, organizzazione e ruolo, quando entri nel workspace.
@@ -33,8 +34,10 @@ export default function PrivacyPage() {
 
       <h2>Perché li trattiamo</h2>
       <ul>
-        <li>Rispondere alla richiesta di accesso e inviarti l&apos;email di conferma (misure precontrattuali, art. 6.1.b).</li>
-        <li>Fornire il servizio a te e al tuo team (esecuzione del contratto, art. 6.1.b).</li>
+        <li>
+          Inviarti la checklist e i messaggi di orientamento collegati (consenso / misure precontrattuali, art. 6.1.a/b).
+        </li>
+        <li>Rispondere alle email di contatto (legittimo interesse / misure precontrattuali).</li>
         <li>Capire come viene usato il sito, in forma aggregata (legittimo interesse, art. 6.1.f).</li>
       </ul>
 

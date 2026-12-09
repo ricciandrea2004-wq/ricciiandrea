@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "fondo-emergenza",
+    "cat": "finanza",
+    "title": "Costruire un fondo di emergenza",
+    "lead": "Un cuscinetto di liquidità per gli imprevisti evita di indebitarsi quando succede qualcosa di inatteso.",
+    "steps": [
+      "Calcola le spese mensili essenziali: affitto, bollette, cibo, trasporti, rate.",
+      "Scegli un obiettivo, spesso indicato tra tre e sei mesi di spese essenziali.",
+      "Tieni il fondo su un conto separato e facilmente accessibile.",
+      "Alimentalo con un importo fisso ogni mese, anche piccolo, e usalo solo per emergenze reali."
+    ]
+  },
+  {
+    "slug": "bilancio-mensile",
+    "cat": "finanza",
+    "title": "Leggere il proprio bilancio mensile",
+    "lead": "Sapere dove finiscono i soldi è il primo passo per decidere consapevolmente cosa cambiare.",
+    "steps": [
+      "Somma le entrate nette del mese, cioè quello che arriva davvero sul conto.",
+      "Raggruppa le uscite in fisse, variabili e discrezionali.",
+      "Calcola la differenza tra entrate e uscite.",
+      "Rivedi il quadro ogni tre mesi e confrontalo con il precedente."
+    ]
+  },
+  {
+    "slug": "interesse-semplice-composto",
+    "cat": "finanza",
+    "title": "Interesse semplice e interesse composto",
+    "lead": "La differenza tra i due spiega perché il tempo conta più dell'importo quando si investe.",
+    "steps": [
+      "Nell'interesse semplice il calcolo avviene solo sul capitale iniziale.",
+      "Nell'interesse composto gli interessi maturati si aggiungono al capitale e producono a loro volta interessi.",
+      "Esempio di principio: 1.000 euro al 5% annuo per 10 anni danno 1.500 euro con interesse semplice e circa 1.629 euro con interesse composto.",
+      "Lo stesso meccanismo lavora anche contro chi ha debiti a interesse composto."
+    ]
+  },
+  {
+    "slug": "prima-di-investire",
+    "cat": "finanza",
+    "title": "Prima di investire: obiettivo, orizzonte, rischio",
+    "lead": "Tre domande da chiarire prima di scegliere uno strumento, qualunque esso sia.",
+    "steps": [
+      "Obiettivo: a cosa servono questi soldi e quando ti serviranno?",
+      "Orizzonte: quanto tempo puoi lasciarli investiti senza doverli vendere in perdita?",
+      "Rischio: come reagiresti a una perdita temporanea del valore?",
+      "Solo dopo aver risposto, confronta gli strumenti, costi inclusi, e leggi i documenti informativi ufficiali."
+    ]
+  },
+  {
+    "slug": "notizie-economiche",
+    "cat": "economia",
+    "title": "Leggere le notizie economiche: PIL, inflazione, tassi",
+    "lead": "I tre indicatori che compaiono ogni giorno nei titoli e cosa significano per chi lavora e risparmia.",
+    "steps": [
+      "PIL: il valore complessivo di beni e servizi prodotti in un periodo. Una crescita positiva significa economia in espansione.",
+      "Inflazione: l'aumento generale dei prezzi. Riduce il potere d'acquisto di stipendi e risparmi fermi.",
+      "Tassi di interesse: il costo del denaro. Quando salgono, mutui e prestiti costano di più.",
+      "Per i dati ufficiali usa le fonti primarie, come ISTAT per l'Italia ed Eurostat per il confronto europeo."
+    ]
+  },
+  {
+    "slug": "potere-acquisto",
+    "cat": "economia",
+    "title": "Inflazione e potere d'acquisto",
+    "lead": "Un rendimento che sembra positivo può essere negativo in termini reali, se il costo della vita cresce più in fretta.",
+    "steps": [
+      "Il rendimento reale è approssimativamente il rendimento nominale meno l'inflazione.",
+      "Un conto fermo perde potere d'acquisto nel tempo se l'inflazione supera il suo interesse.",
+      "Confronta sempre gli investimenti con l'inflazione, non solo con il tasso dichiarato."
+    ]
+  },
+  {
+    "slug": "scegliere-direzione",
+    "cat": "carriera",
+    "title": "Scegliere una direzione: testare un'ipotesi",
+    "lead": "Invece di decidere tutto in teoria, si può verificare un percorso con esperimenti piccoli e reversibili.",
+    "steps": [
+      "Scrivi due o tre ruoli che ti interessano e le competenze che richiedono.",
+      "Parla con chi lavora in quei ruoli: un colloquio conoscitivo di venti minuti basta spesso.",
+      "Fai un piccolo progetto pratico, un corso mirato o un lavoro di prova in un mese.",
+      "Valuta i risultati e decidi se approfondire, cambiare strada o affinare l'ipotesi."
+    ]
+  },
+  {
+    "slug": "cv-risultati",
+    "cat": "carriera",
+    "title": "Un CV orientato ai risultati",
+    "lead": "Chi legge un curriculum cerca rapidamente prove di ciò che sai fare, non un elenco di mansioni.",
+    "steps": [
+      "Apri ogni voce con un verbo d'azione e descrivi cosa hai ottenuto, non solo cosa dovevi fare.",
+      "Quantifica quando possibile: volumi gestiti, tempi ridotti, clienti seguiti, budget.",
+      "Adatta il documento all'annuncio, usando le parole chiave che il testo stesso richiede.",
+      "Mantienilo su una o due pagine e chiediti se ogni riga serve a dimostrare un'abilità."
+    ]
+  },
+  {
+    "slug": "preparare-colloquio",
+    "cat": "carriera",
+    "title": "Preparare un colloquio",
+    "lead": "Preparazione e domande giuste fanno la differenza più di un talento improvvisato all'ultimo momento.",
+    "steps": [
+      "Studia l'azienda: prodotti, clienti, notizie recenti e il ruolo nello specifico.",
+      "Prepara tre esempi concreti con il metodo STAR: situazione, compito, azione, risultato.",
+      "Prepara due o tre domande su sfide del ruolo e modo di lavorare del team.",
+      "Dopo il colloquio invia un breve messaggio di ringraziamento che richiami un punto discusso."
+    ]
+  },
+  {
+    "slug": "networking",
+    "cat": "carriera",
+    "title": "Networking che funziona",
+    "lead": "Le relazioni deboli, cioè le persone che conosci appena, spesso portano opportunità più di quelle forti.",
+    "steps": [
+      "Scrivi messaggi personalizzati che citano qualcosa di specifico della persona o del suo lavoro.",
+      "Chiedi un consiglio concreto piuttosto che un lavoro.",
+      "Fai follow-up con un aggiornamento su ciò che hai fatto nel frattempo.",
+      "Offri anche tu valore: una segnalazione, un articolo, una connessione utile."
+    ]
+  },
+  {
+    "slug": "cambiare-settore",
+    "cat": "carriera",
+    "title": "Cambiare settore senza ripartire da zero",
+    "lead": "Molte competenze sono trasferibili: il lavoro è dimostrarlo al nuovo mercato.",
+    "steps": [
+      "Elenca le competenze che usi ogni giorno e cerca come vengono chiamate nel nuovo settore.",
+      "Scegli una o due certificazioni o corsi mirati, senza accumularne troppi.",
+      "Crea un progetto pratico visibile, come un'analisi, un prototipo o un caso studio.",
+      "Racconta la transizione come una scelta coerente, non come una fuga."
+    ]
+  }
+]
