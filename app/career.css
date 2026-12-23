@@ -1,4 +1,4 @@
-/* Competia carriera — superfici marketing premium (oltre ai componenti legacy). */
+/* Competia carriera — superfici marketing (unslop: quiet chrome, one rich moment). */
 
 .site {
   --font-display-active: var(--font-display);
@@ -26,16 +26,18 @@ body {
   font-feature-settings: var(--font-features);
 }
 
+/* ---------- Hero: atmosphere photo is the moment; chrome stays quiet ---------- */
+
 .career-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: min(92vh, 900px);
+  min-height: min(92vh, 880px);
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--space-9) + 48px) 0 var(--space-9);
+  padding: calc(var(--space-9) + 40px) 0 var(--space-9);
   background: var(--ink);
-  color: rgba(248, 250, 252, 0.94);
+  color: rgba(253, 252, 249, 0.94);
 }
 
 .career-hero__media {
@@ -50,19 +52,21 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  transform: scale(1.04);
-  animation: hero-drift 22s var(--ease-standard) infinite;
 }
 
+/* Single neutral veil — no teal/cyan radial glow */
 .career-hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(100deg, rgba(11, 18, 32, 0.92) 0%, rgba(11, 18, 32, 0.72) 42%, rgba(15, 63, 58, 0.55) 100%),
-    radial-gradient(ellipse 70% 50% at 85% 15%, var(--hero-glow-a), transparent 55%);
+  background: linear-gradient(
+    105deg,
+    rgba(20, 17, 14, 0.9) 0%,
+    rgba(20, 17, 14, 0.72) 46%,
+    rgba(20, 17, 14, 0.4) 100%
+  );
 }
 
 .career-hero .container {
@@ -71,19 +75,20 @@ body {
 
 .career-hero__brand {
   font-family: var(--font-display);
-  font-size: clamp(48px, 9vw, 112px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-size: clamp(48px, 9vw, 104px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
   line-height: 0.95;
   margin: 0;
-  color: #fff;
+  color: #fdfcf9;
 }
 
 .career-hero__title {
-  font-size: clamp(28px, 4.2vw, 44px);
+  font-size: clamp(26px, 3.8vw, 40px);
   max-width: 18ch;
   margin: var(--space-5) 0 0;
-  color: rgba(248, 250, 252, 0.96);
+  color: rgba(253, 252, 249, 0.96);
+  font-weight: 500;
 }
 
 .career-hero__lead {
@@ -91,7 +96,7 @@ body {
   max-width: 38ch;
   font-size: var(--text-lg);
   line-height: var(--leading-body);
-  color: rgba(248, 250, 252, 0.72);
+  color: rgba(253, 252, 249, 0.7);
 }
 
 .career-hero__actions {
@@ -102,23 +107,26 @@ body {
 }
 
 .career-hero .btn-primary {
-  background: #fff;
+  background: #fdfcf9;
   color: var(--ink);
 }
 
 .career-hero .btn-primary:hover {
-  background: #e2e8f0;
+  background: #ebe7e0;
 }
 
 .career-hero .btn-secondary {
   background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fdfcf9;
+  border: 1px solid rgba(253, 252, 249, 0.28);
+  box-shadow: none;
 }
 
 .career-hero .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(253, 252, 249, 0.08);
 }
+
+/* ---------- Hubs ---------- */
 
 .hub-grid {
   display: grid;
@@ -136,35 +144,49 @@ body {
   border: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
-  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
-  min-height: 180px;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  min-height: 168px;
 }
 
 .hub-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--bg-raised) 88%, var(--bg-subtle));
 }
 
 .hub-card__label {
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--text-tertiary);
 }
 
-.hub-card--carriera .hub-card__label {
-  color: var(--cat-carriera);
+/* Signature: small category status dot instead of shouty color labels */
+.hub-card__label::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: 1px;
+  background: var(--text-tertiary);
 }
-.hub-card--finanza .hub-card__label {
-  color: var(--cat-finanza);
+
+.hub-card--carriera .hub-card__label::before {
+  background: var(--cat-carriera);
 }
-.hub-card--economia .hub-card__label {
-  color: var(--cat-economia);
+.hub-card--finanza .hub-card__label::before {
+  background: var(--cat-finanza);
+}
+.hub-card--economia .hub-card__label::before {
+  background: var(--cat-economia);
 }
 
 .hub-card h3 {
   margin: 0;
   font-size: var(--text-h3);
+  font-weight: 500;
   letter-spacing: var(--tracking-heading);
 }
 
@@ -174,27 +196,30 @@ body {
   flex: 1;
 }
 
+/* ---------- Guide cards / tags ---------- */
+
 .guide-tag {
   display: inline-block;
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  padding: 2px 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .guide-tag--carriera {
   color: var(--cat-carriera);
-  background: var(--cat-carriera-bg);
+  background: transparent;
 }
 .guide-tag--finanza {
   color: var(--cat-finanza);
-  background: var(--cat-finanza-bg);
+  background: transparent;
 }
 .guide-tag--economia {
   color: var(--cat-economia);
-  background: var(--cat-economia-bg);
+  background: transparent;
 }
 
 .guide-grid {
@@ -208,11 +233,17 @@ body {
   border-radius: var(--radius-lg);
   background: var(--bg-raised);
   border: 1px solid var(--border);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.guide-card:hover {
+  border-color: var(--border-strong);
 }
 
 .guide-card h3 {
   margin: var(--space-3) 0 var(--space-2);
   font-size: var(--text-h4);
+  font-weight: 500;
 }
 
 .guide-card h3 a {
@@ -239,6 +270,8 @@ body {
   margin-bottom: var(--space-3);
 }
 
+/* ---------- Path picker ---------- */
+
 .path-picker {
   display: grid;
   gap: var(--space-4);
@@ -254,18 +287,19 @@ body {
   color: inherit;
   cursor: pointer;
   font: inherit;
-  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .path-picker__btn:hover,
 .path-picker__btn[data-active="true"] {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg-raised));
 }
 
 .path-picker__btn strong {
   display: block;
   font-size: var(--text-h4);
+  font-weight: 500;
   margin-bottom: var(--space-2);
 }
 
@@ -273,6 +307,8 @@ body {
   color: var(--text-secondary);
   font-size: var(--text-sm);
 }
+
+/* ---------- Andrea panel ---------- */
 
 .andrea-panel {
   display: grid;
@@ -289,20 +325,32 @@ body {
 .andrea-portrait {
   aspect-ratio: 4 / 5;
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(145deg, rgba(15, 118, 110, 0.35), transparent 50%),
-    linear-gradient(160deg, #1e293b, #0f766e);
+  background: var(--ink);
   display: grid;
   place-items: end start;
   padding: var(--space-5);
-  color: #fff;
+  color: #fdfcf9;
   overflow: hidden;
   position: relative;
+  border: 1px solid rgba(253, 252, 249, 0.08);
+}
+
+/* Signature: thin teal day-rule at the left edge of the portrait */
+.andrea-portrait::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
 }
 
 .andrea-portrait__name {
   font-family: var(--font-display);
   font-size: clamp(28px, 4vw, 40px);
+  font-weight: 500;
   margin: 0;
   position: relative;
   z-index: 1;
@@ -310,14 +358,17 @@ body {
 
 .andrea-portrait__role {
   margin: 4px 0 0;
-  opacity: 0.8;
+  opacity: 0.72;
   position: relative;
   z-index: 1;
 }
 
+/* ---------- Checklist: signature day-rule ---------- */
+
 .checklist-day {
-  padding: var(--space-4) 0;
+  padding: var(--space-4) 0 var(--space-4) var(--space-4);
   border-bottom: 1px solid var(--border);
+  border-left: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .checklist-day:last-child {
@@ -325,10 +376,11 @@ body {
 }
 
 .checklist-day__day {
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--accent-text);
 }
 
@@ -358,12 +410,13 @@ body {
 }
 
 .resource-item:hover {
-  border-color: var(--accent);
+  border-color: var(--border-strong);
 }
 
 .resource-item strong {
   display: block;
   margin-bottom: 4px;
+  font-weight: 500;
 }
 
 .resource-item span {
@@ -371,6 +424,7 @@ body {
   font-size: var(--text-sm);
 }
 
+/* Quiet filter chips — not pills */
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -379,17 +433,69 @@ body {
 }
 
 .filter-tabs a {
-  padding: 8px 14px;
-  border-radius: var(--radius-full);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   text-decoration: none;
   color: var(--text-secondary);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.filter-tabs a:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 
 .filter-tabs a[data-active="true"] {
   background: var(--text);
   color: var(--bg);
   border-color: transparent;
+}
+
+/* Site marketing: quiet page heroes / CTA bands (override globals glow) */
+.site .page-hero::before {
+  opacity: 0.35;
+}
+
+.site .page-hero::after,
+.site .hero::after {
+  display: none;
+}
+
+.site .cta-band {
+  background: var(--bg-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.site .cta-band::before {
+  display: none;
+}
+
+.site .cta-band.ink {
+  background: var(--ink);
+}
+
+.site .eyebrow {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+
+.site h1,
+.site h2,
+.site h3 {
+  font-weight: 500;
+}
+
+.site .btn-lg {
+  font-weight: 500;
+}
+
+.site .logo,
+.site .wordmark {
+  font-weight: 500;
 }
