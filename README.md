@@ -1,33 +1,32 @@
-# competia.work · repo
+# Competia · repo
 
-**Produzione su www.competia.work:** Vista Bari (cruscotto open data mobilità), cartella [`bari-open/`](bari-open/).  
-Istruzioni cutover Vercel (Root Directory = `bari-open`): [`DEPLOY-VISTA-BARI.md`](DEPLOY-VISTA-BARI.md).
+**Produzione su www.competia.work:** sito Competia carriera (orientamento lavoro + finanza + economia), root Next.js.  
+Cutover Vercel (Root Directory = `.`): [`DEPLOY-COMPETIA-CARRIERA.md`](DEPLOY-COMPETIA-CARRIERA.md).
+
+**Vista Bari** resta in [`bari-open/`](bari-open/) e va su sottodominio dedicato (es. `bari.competia.work`), non sul dominio principale del brand.
 
 ---
 
-## Legacy · sito Competia (root)
+## Sito Competia (root)
 
-Il sito Competia in Next.js (App Router, TypeScript) resta in questa root come codice legacy: pagine pubbliche, accesso, workspace `/app` e `/analytics`. Segue l'[albero delle pagine](../sitemap/README.md) approvato il 9 ottobre 2026 (fase F1) e il [design system](../design-system/README.md) ispirato a Notion.
+Next.js App Router, TypeScript: home premium, percorso guidato, guide (contenuti da `content/guides.json`), risorse, percorsi professionali, personal branding Andrea Ricci, funnel checklist `/inizia` via `POST /api/access-request` (Supabase + Resend).
 
-La landing in `../landing/` resta separata: ci lavora il thread Supabase + Resend.
+Il workspace B2B legacy (`/app`, `/analytics`) resta nel codice ma **non** è il prodotto pubblico v1.
 
 ## Stato
 
-- **Costruito**: tutte le 33 pagine F1, compilate con `next build` (48 percorsi generati) e provate in un browser (chiaro e scuro, desktop e mobile).
-- **Dati del workspace**: di esempio, in `lib/demo-data.ts`. Nessuna scrittura: i bottoni che salverebbero (nuovo segnale, verifica, inviti, impostazioni) mostrano un avviso che il database non è ancora collegato.
-- **Accesso**: le pagine ci sono, ma il login con link via email (Supabase Auth) non è collegato e `/app` non è protetta. Il banner giallo in cima al workspace lo dice.
-- **Richiedi accesso**: usa lo stesso endpoint `POST /api/access-request` della landing (copiato in `app/api/access-request/route.ts`), con le stesse variabili `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`.
-- **Analytics**: `/analytics` legge Umami lato server ed è chiusa da HTTP Basic auth. Senza password impostata risponde 503.
-- **Testi legali**: bozze con parti tra parentesi quadre da completare e far rivedere.
-- **Da confermare**: l'indirizzo email pubblico in `app/(sito)/contatti/page.tsx` (ora `ciao@competia.work`).
-- **F2 non costruite**: Per chi, Prezzi, Risorse, briefing condiviso `/b/[token]`, impostazioni Notifiche e Fatturazione.
+- **Prodotto pubblico:** riposizionato su carriera / finanza / economia + brand Andrea.
+- **Funnel:** checklist 7 giorni (`/inizia`) → email conferma Resend → `/inizia/grazie` + `/checklist`.
+- **Env funnel:** `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`.
+- **Testi legali:** bozze con placeholder tra parentesi quadre.
+- **Contatto pubblico:** `ciao@competia.work` in `app/(sito)/contatti/page.tsx`.
 
 ## Pubblicazione
 
 Il repository GitHub `ricciandrea2004-wq/ricciiandrea` è collegato al progetto Vercel `competia-work`.
 
-- **Target dominio:** Vista Bari → imposta Root Directory del progetto Vercel su `bari-open` (vedi [`DEPLOY-VISTA-BARI.md`](DEPLOY-VISTA-BARI.md)).
-- Finché Root Directory è `.`, un push su `main` pubblica ancora il sito Competia legacy dalla root.
+- **Target dominio Competia:** Root Directory `.` (vedi [`DEPLOY-COMPETIA-CARRIERA.md`](DEPLOY-COMPETIA-CARRIERA.md)).
+- Vista Bari: Root Directory `bari-open` su progetto/sottodominio separato.
 
 ## Avvio
 

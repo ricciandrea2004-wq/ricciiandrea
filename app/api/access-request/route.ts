@@ -1,5 +1,5 @@
-// Same endpoint as competia/landing/app/api/access-request/route.ts (owned by the Supabase + Resend thread).
-// Keep the two in sync until the landing moves into this site.
+// Lead magnet Competia (checklist carriera): Supabase + Resend.
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -10,15 +10,42 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONFIRMATION_TEXT = [
   "Ciao,",
   "",
-  "grazie per aver richiesto l'accesso a competia.work. Ti scriveremo appena lo spazio di pilot sarà disponibile.",
+  "grazie per aver chiesto la checklist Competia «Primi 7 giorni di carriera».",
+  "La trovi subito su https://www.competia.work/checklist e nella pagina di ringraziamento dopo l'iscrizione.",
   "",
-  "Se non sei stato tu a fare questa richiesta, puoi ignorare questa email.",
+  "Nei prossimi giorni ti manderemo spunti brevi sulle guide (CV, colloquio, soldi).",
+  "Se non sei stato tu, ignora pure questa email.",
   "",
-  "competia.work",
+  "Andrea Ricci · Competia",
+  "https://www.competia.work",
 ].join("\n");
 
 function fail(error: string, status: number) {
   return NextResponse.json({ ok: false, error }, { status });
+}
+
+/** POST JSON. A network error or a timeout becomes null, so the caller always answers with a clear message. */
+async function postJson(url: string, headers: Record<string, string>, body: unknown): Promise<Response | null> {
+  try {
+    return await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify(body),
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (err) {
+    console.error("[access-request]", new URL(url).pathname, err instanceof Error ? err.name : err);
+    return null;
+  }
+}
+
+/** True when the address is stored: just now, or already there (Postgres 23505, unique violation). */
+async function isSaved(res: Response | null): Promise<boolean> {
+  if (!res) return false;
+  if (res.ok) return true;
+  const error = (await res.json().catch(() => null)) as { code?: unknown } | null;
+  return error?.code === "23505";
 }
 
 export async function POST(request: Request) {
@@ -42,53 +69,36 @@ export async function POST(request: Request) {
     return fail("Servizio non configurato. Riprova più tardi.", 500);
   }
 
-  // Global cap: the database allows at most 100 stored requests per hour, so a bot
-  // cannot send unlimited confirmation emails. Fails closed if the check itself fails.
-  const cap = await fetch(`${supabaseUrl}/rest/v1/rpc/access_request_allowed`, {
-    method: "POST",
-    headers: { apikey: supabaseKey, "Content-Type": "application/json" },
-    body: "{}",
-    cache: "no-store",
-  });
-  if (!cap.ok) {
+  const rpc = `${supabaseUrl}/rest/v1/rpc`;
+  const cap = await postJson(`${rpc}/access_request_allowed`, { apikey: supabaseKey }, {});
+  if (!cap?.ok) {
     return fail("Servizio non disponibile. Riprova più tardi.", 502);
   }
-  if ((await cap.json()) !== true) {
+  if ((await cap.json().catch(() => null)) !== true) {
     return fail("Troppe richieste in poco tempo. Riprova tra un'ora.", 429);
   }
 
-  // Send the confirmation first: if it fails, nothing is stored and a retry is safe.
-  const mail = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${resendKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [email],
-      subject: "Abbiamo ricevuto la tua richiesta di accesso",
-      text: CONFIRMATION_TEXT,
-    }),
-    cache: "no-store",
-  });
-  if (!mail.ok) {
-    return fail("Non siamo riusciti a inviare la conferma. Riprova tra poco.", 502);
+  // Save first: without a stored signup no email goes out.
+  if (!(await isSaved(await postJson(`${rpc}/request_access`, { apikey: supabaseKey }, { p_email: email })))) {
+    return fail("Non siamo riusciti a salvare la richiesta e non ti abbiamo scritto. Riprova tra poco.", 502);
   }
 
-  // The function gives the same answer whether or not the email is already on the list,
-  // so the form never reveals who has requested access.
-  const insert = await fetch(`${supabaseUrl}/rest/v1/rpc/request_access`, {
-    method: "POST",
-    headers: {
-      apikey: supabaseKey,
-      "Content-Type": "application/json",
+  // Resend sends the same key once in 24 h, so a retry after a lost answer does not write twice.
+  // The key covers the whole message: Resend rejects a known key with a different body.
+  const message = { from, to: [email], subject: "La tua checklist Competia — primi 7 giorni", text: CONFIRMATION_TEXT };
+  const mail = await postJson(
+    "https://api.resend.com/emails",
+    {
+      Authorization: `Bearer ${resendKey}`,
+      "Idempotency-Key": `checklist/${createHash("sha256").update(JSON.stringify(message)).digest("hex")}`,
     },
-    body: JSON.stringify({ p_email: email }),
-    cache: "no-store",
-  });
-  if (!insert.ok) {
-    return fail("Non siamo riusciti a salvare la richiesta. Riprova tra poco.", 502);
+    message,
+  );
+  if (!mail?.ok) {
+    return fail(
+      "La tua iscrizione è salvata, ma non siamo riusciti a inviarti l'email. Riprova tra poco: intanto trovi la checklist su www.competia.work/checklist.",
+      502,
+    );
   }
 
   return NextResponse.json({ ok: true });

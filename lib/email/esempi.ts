@@ -19,6 +19,9 @@ const week = signals.filter((s) => s.status !== "discarded").map(asEmail);
 
 export const esempi: { [K in keyof EmailData]: EmailData[K] } = {
   "richiesta-ricevuta": {},
+  "nurture-cv": {},
+  "nurture-colloquio": {},
+  "nurture-soldi": {},
   "accesso-approvato": {
     url: "https://www.competia.work/invito/esempio-token",
     organizzazione: organization.name,

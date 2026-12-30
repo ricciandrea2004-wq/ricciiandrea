@@ -7,8 +7,17 @@ type Status = "idle" | "sending" | "done" | "error";
 
 const GENERIC_ERROR = "Qualcosa è andato storto. Riprova tra poco.";
 
-// Posts to /api/access-request, the endpoint built by the Supabase + Resend thread.
-export default function AccessForm({ redirectTo, size = "lg" }: { redirectTo?: string; size?: "md" | "lg" }) {
+export default function AccessForm({
+  redirectTo = "/inizia/grazie",
+  size = "lg",
+  buttonLabel = "Inviami la checklist",
+  placeholder = "la-tua@email.it",
+}: {
+  redirectTo?: string;
+  size?: "md" | "lg";
+  buttonLabel?: string;
+  placeholder?: string;
+}) {
   const router = useRouter();
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
@@ -35,7 +44,7 @@ export default function AccessForm({ redirectTo, size = "lg" }: { redirectTo?: s
         return;
       }
       setStatus("done");
-      setMessage("Richiesta ricevuta. Ti abbiamo scritto una email di conferma.");
+      setMessage("Fatto. Controlla la casella: ti abbiamo scritto la conferma.");
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : GENERIC_ERROR);
@@ -50,20 +59,20 @@ export default function AccessForm({ redirectTo, size = "lg" }: { redirectTo?: s
     <div>
       <form className="access-form" onSubmit={onSubmit}>
         <label htmlFor={`${id}-email`} className="visually-hidden">
-          Email di lavoro
+          Email
         </label>
         <input
           id={`${id}-email`}
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="nome@azienda.it"
+          placeholder={placeholder}
           className={input}
           required
           disabled={sending}
         />
         <button type="submit" className={btn} disabled={sending}>
-          {sending ? "Invio in corso…" : "Richiedi accesso"}
+          {sending ? "Invio in corso…" : buttonLabel}
         </button>
       </form>
       <p className="form-status" data-state={status} role="status" aria-live="polite" style={{ marginTop: 8 }}>

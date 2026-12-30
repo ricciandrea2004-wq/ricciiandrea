@@ -5,10 +5,9 @@ import { PageHero } from "@/components/Marketing";
 
 export const metadata: Metadata = {
   title: "Contatti",
-  description: "Scrivi al team di Competia per una demo, una domanda o una collaborazione.",
+  description: "Scrivi ad Andrea Ricci / Competia per una domanda su carriera, guide o collaborazioni.",
 };
 
-// TODO(Andrea): confermare l'indirizzo email pubblico.
 const CONTACT_EMAIL = "ciao@competia.work";
 
 export default function ContactPage() {
@@ -16,8 +15,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contatti"
-        title="Parliamone."
-        lead="Per una demo, una domanda sul prodotto o una collaborazione, scrivici. Rispondiamo di persona, di solito entro un giorno lavorativo."
+        title="Scrivimi."
+        lead="Domande sulle guide, feedback sul percorso o una collaborazione: rispondo di persona, di solito entro un giorno lavorativo."
       />
       <section className="section section--border">
         <div className="container grid-2">
@@ -27,7 +26,7 @@ export default function ContactPage() {
             </span>
             <h2 style={{ fontSize: "var(--text-h4)", marginTop: 12 }}>Email</h2>
             <p className="muted" style={{ marginTop: 6 }}>
-              Raccontaci in due righe chi siete e cosa seguite dei competitor.
+              Due righe bastano: chi sei e cosa ti blocca adesso.
             </p>
             <p style={{ marginTop: 16, fontWeight: 500, userSelect: "all" }}>{CONTACT_EMAIL}</p>
             <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-secondary" style={{ marginTop: 16 }}>
@@ -38,13 +37,12 @@ export default function ContactPage() {
             <span className="feature__icon">
               <Icon name="calendar" />
             </span>
-            <h2 style={{ fontSize: "var(--text-h4)", marginTop: 12 }}>Demo</h2>
+            <h2 style={{ fontSize: "var(--text-h4)", marginTop: 12 }}>Checklist</h2>
             <p className="muted" style={{ marginTop: 6 }}>
-              Lascia l&apos;email di lavoro: ti scriviamo per fissare mezz&apos;ora e mostrarti il workspace sui tuoi
-              competitor.
+              Se vuoi partire subito senza aspettare una risposta, scarica la checklist dei primi 7 giorni.
             </p>
-            <Link href="/richiedi-accesso" className="btn btn-primary" style={{ marginTop: 16 }}>
-              Richiedi accesso
+            <Link href="/inizia" className="btn btn-primary" style={{ marginTop: 16 }}>
+              Scarica la checklist
             </Link>
           </div>
         </div>
