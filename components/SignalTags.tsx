@@ -6,12 +6,12 @@ export function CategoryTag({ category }: { category: Category }) {
 }
 
 // `live` marks the current status of a signal (not a past one in a history): a signal
-// still to verify then carries a slowly breathing dot, the only loop in the workspace.
+// still to verify then carries a dot.
 export function StatusTag({ status, live = false }: { status: SignalStatus; live?: boolean }) {
   if (live && status === "to_verify")
     return (
       <Tag color={statusColor[status]} className="tag--live">
-        <span className="tag__pulse" aria-hidden="true" />
+        <span className="tag__dot" aria-hidden="true" />
         {statusLabel[status]}
       </Tag>
     );

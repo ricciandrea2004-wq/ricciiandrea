@@ -131,7 +131,7 @@ export default function WorkspaceShell({
               </span>
             </span>
 
-            <Link href={`/app/competitor#${ADD_COMPETITOR_ID}`} className="btn btn-primary ws-add">
+            <Link href={`/app/competitor#${ADD_COMPETITOR_ID}`} className="btn btn-secondary ws-add">
               <Icon name="plus" />
               Aggiungi competitor
             </Link>

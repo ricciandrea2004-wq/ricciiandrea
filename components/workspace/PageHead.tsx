@@ -16,7 +16,7 @@ export default function PageHead({
   return (
     <header className="page-head ds-page">
       <Icon name={icon} className="page-head__icon" />
-      {eyebrow && <p className="eyebrow page-head__eyebrow">{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <div className="page-head__row">
         <h1>{title}</h1>
         {actions && <div className="row">{actions}</div>}

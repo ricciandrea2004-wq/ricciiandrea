@@ -86,9 +86,9 @@ export default function AddCompetitor({ action, compact = false }: { action?: Ac
   const fieldError = (key: string) => state.fields?.[key];
 
   return (
-    <section id={ADD_COMPETITOR_ID} className="add-panel ink" data-compact={compact || undefined} aria-labelledby="add-panel-title">
+    <section id={ADD_COMPETITOR_ID} className="add-panel" data-compact={compact || undefined} aria-labelledby="add-panel-title">
       <div className="add-panel__body">
-        <p className="eyebrow add-panel__eyebrow">Nuovo concorrente</p>
+        <p className="eyebrow">Nuovo concorrente</p>
         <h2 id="add-panel-title" className="add-panel__title">
           Incolla il link del sito, <span className="hl">al resto pensiamo noi.</span>
         </h2>
