@@ -60,8 +60,3 @@ export function CareerHeroItem({ children, className }: { children: React.ReactN
     </m.div>
   );
 }
-
-/** Kept for call sites — no hover lift (unslop: surface change only via CSS). */
-export function CareerHoverLift({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={className}>{children}</div>;
-}

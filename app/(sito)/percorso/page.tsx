@@ -17,7 +17,7 @@ export default function PercorsoPage() {
       />
       <section className="section section--border">
         <div className="container">
-          <SectionHead title="Scegli una direzione" lead="Poi ti mostriamo le guide e la checklist" />
+          <SectionHead title="Scegli una direzione" lead="Poi ti mostriamo le guide e la checklist." />
           <PathWizard />
         </div>
       </section>
