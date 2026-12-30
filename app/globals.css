@@ -1537,7 +1537,7 @@ html:not(.js) .launch-video video {
 .ws-nav__kbd {
   margin-left: auto;
   font-size: var(--text-xs);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
